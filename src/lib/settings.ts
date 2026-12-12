@@ -6,7 +6,17 @@ export const MODELS = [
   { id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5 (cheapest)' },
 ] as const;
 
+export const METHODS = [
+  { id: 'auto', label: 'Auto: on-device AI if ready, otherwise site rules' },
+  { id: 'nano', label: 'On-device AI (Gemini Nano, built into Chrome)' },
+  { id: 'rules', label: 'Site rules (no AI, groups by website)' },
+  { id: 'claude', label: 'Claude API (needs an API key)' },
+] as const;
+
+export type Method = (typeof METHODS)[number]['id'];
+
 export interface Settings {
+  method: Method;
   apiKey: string;
   model: string;
   minGroupSize: number;
@@ -15,6 +25,7 @@ export interface Settings {
 }
 
 export const DEFAULTS: Settings = {
+  method: 'auto',
   apiKey: '',
   model: 'claude-opus-5-5',
   minGroupSize: 2,
@@ -39,4 +50,9 @@ export function onSettingsChanged(listener: (settings: Settings) => void): void 
   chrome.storage.local.onChanged.addListener((changes) => {
     if (KEY in changes) listener({ ...DEFAULTS, ...(changes[KEY]?.newValue as Partial<Settings>) });
   });
+}
+
+/** Whether a run can start with these settings (only the Claude API needs setup). */
+export function isReady(s: Settings): boolean {
+  return s.method !== 'claude' || !!s.apiKey;
 }

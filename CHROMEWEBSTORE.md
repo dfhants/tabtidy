@@ -1,4 +1,4 @@
-# Chrome Web Store Listing — AI Tab Grouper
+# Chrome Web Store Listing — TabTidy
 
 > Last Updated: 2026-10-11
 
@@ -7,7 +7,7 @@ Everything to paste into the [Chrome Developer Dashboard](https://chrome.google.
 ## Store Listing
 
 **Extension Name**
-AI Tab Grouper
+TabTidy
 
 **Short Description** (manifest `description`, 71/132 chars)
 Uses Claude to sort your open tabs into named Chrome tab groups by topic.
@@ -15,7 +15,7 @@ Uses Claude to sort your open tabs into named Chrome tab groups by topic.
 **Detailed Description** (plain text, paste as-is)
 
 ```
-Sort a window full of tabs into named, colored tab groups with one click. AI Tab Grouper sends the titles and addresses of your ungrouped tabs to Claude, which groups them by topic, project or task, not just by website.
+Sort a window full of tabs into named, colored tab groups with one click. TabTidy sends the titles and addresses of your ungrouped tabs to Claude, which groups them by topic, project or task, not just by website.
 
 FEATURES
 • One-click grouping: creates new groups with short titles and colors, or adds tabs to groups you already have.
@@ -43,10 +43,10 @@ PERMISSIONS
 • Tab groups: create, name, color and undo groups.
 • Access to api.anthropic.com: send the grouping request to the Claude API.
 
-AI Tab Grouper is an independent project and is not affiliated with or endorsed by Anthropic.
+TabTidy is an independent project and is not affiliated with or endorsed by Anthropic.
 
 SUPPORT
-Bug reports and suggestions: https://github.com/ivandrofly/ai-tab-grouper/issues
+Bug reports and suggestions: https://github.com/dfhants/tabtidy/issues
 
 Version 0.2.0: new tabs now go into a matching existing group before a new group is created.
 ```
@@ -118,7 +118,7 @@ Sending tab data to the Claude API is an approved use case: it is required for t
 ## Privacy Policy
 
 **Privacy Policy URL**
-https://github.com/ivandrofly/ai-tab-grouper/blob/main/PRIVACY.md
+https://github.com/dfhants/tabtidy/blob/main/PRIVACY.md
 
 The link only works once `PRIVACY.md` is pushed to `main`. Open it in a private window before submitting.
 
@@ -134,17 +134,17 @@ The link only works once `PRIVACY.md` is pushed to `main`. Open it in a private 
 
 **Contact Email**: the email verified on the developer account (shown publicly on the listing)
 
-**Support URL**: https://github.com/ivandrofly/ai-tab-grouper/issues
+**Support URL**: https://github.com/dfhants/tabtidy/issues
 
-**Homepage URL**: https://github.com/ivandrofly/ai-tab-grouper
+**Homepage URL**: https://github.com/dfhants/tabtidy
 
 ## Package
 
-Upload the zip that the Release workflow attaches to the GitHub release (`ai-tab-grouper-<version>.zip`, built from `dist/`). To build it locally:
+Upload the zip that the Release workflow attaches to the GitHub release (`tabtidy-<version>.zip`, built from `dist/`). To build it locally:
 
 ```
 npm ci && npm run build
-cd dist && zip -r -X ../ai-tab-grouper-$(node -p "require('../manifest.json').version").zip .
+cd dist && zip -r -X ../tabtidy-$(node -p "require('../manifest.json').version").zip .
 ```
 
 The zip must have `manifest.json` at its root, which zipping the contents of `dist/` does. The Web Store rejects a version that is not higher than the published one, so bump `manifest.json` for every upload.

@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>AI Tab Grouper</title>
+  <title>TabTidy</title>
   <link rel="stylesheet" href="./popup.css">
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
       <img src="../../icons/icon48.png" alt="" width="20" height="20">
-      <h1>AI Tab Grouper</h1>
+      <h1>TabTidy</h1>
     </div>
     <p id="summary" class="summary" aria-live="polite">Reading tabs…</p>
     <button id="undo" type="button" class="btn btn-sm" hidden title="Ungroup the tabs from the last run (Ctrl+Z)">Undo</button>
@@ -19,7 +19,7 @@
   </header>
 
   <section id="setup" class="notice" hidden>
-    <p>Add your Claude API key to start grouping tabs.</p>
+    <p>The Claude API method needs an API key. Add one, or pick a method that needs no key.</p>
     <button id="open-settings" type="button" class="btn btn-primary btn-sm">Open settings</button>
   </section>
 

@@ -3,9 +3,9 @@ import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
 import { PlanSchema, type Plan } from './schema';
 import { SYSTEM_PROMPT, buildPrompt, type ExistingGroup } from './prompt';
 import type { TabItem } from './tabs';
+import { UserFacingError } from './errors';
 
-/** An error whose message is fit to show in the popup as-is. */
-export class UserFacingError extends Error {}
+export { UserFacingError };
 
 function client(apiKey: string): Anthropic {
   // The key is the user's own and never leaves their machine except to api.anthropic.com.

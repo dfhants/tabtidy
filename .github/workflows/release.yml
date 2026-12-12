@@ -8,7 +8,7 @@ permissions:
   contents: write
 
 env:
-  NAME: AI Tab Grouper
+  NAME: TabTidy
 
 jobs:
   release:

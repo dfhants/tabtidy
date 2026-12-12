@@ -3,18 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Tab Grouper settings</title>
+  <title>TabTidy settings</title>
   <link rel="stylesheet" href="./options.css">
 </head>
 <body>
   <main>
     <header class="brand">
       <img src="../../icons/icon48.png" alt="" width="32" height="32">
-      <h1>AI Tab Grouper</h1>
+      <h1>TabTidy</h1>
     </header>
 
     <form id="form" autocomplete="off">
       <section class="card">
+        <h2>Grouping method</h2>
+
+        <label class="field">
+          <span class="label">Method</span>
+          <select id="method" name="method"></select>
+          <span class="hint">On-device AI and site rules need no API key and send nothing off this computer.</span>
+        </label>
+
+        <div class="field">
+          <span class="label">On-device AI</span>
+          <span class="key-row">
+            <span id="nano-status" class="result" role="status">Checking…</span>
+            <button id="nano-download" type="button" class="btn" hidden>Download model</button>
+          </span>
+          <span class="hint">Uses Gemini Nano, which is built into Chrome. A one-time download of about 2–4 GB is needed. It needs a desktop with enough memory and disk, and your organization may have turned it off.</span>
+        </div>
+      </section>
+
+      <section id="claude-card" class="card">
         <h2>Claude API</h2>
 
         <label class="field">
@@ -46,7 +65,7 @@
 
         <label class="check">
           <input id="stripQuery" name="stripQuery" type="checkbox">
-          <span>Remove <code>?query</code> strings from URLs before sending them</span>
+          <span>Remove <code>?query</code> strings from URLs before the AI sees them</span>
         </label>
 
         <label class="check">
@@ -60,7 +79,9 @@
 
     <section class="card privacy">
       <h2>Privacy</h2>
-      <p>When you click <strong>Group tabs</strong>, the titles and URLs of the ungrouped tabs in that window, plus the names of its existing groups, are sent to the Claude API (<code>api.anthropic.com</code>) with your API key. Page contents are never read or sent. Nothing is sent at any other time.</p>
+      <p><strong>On-device AI</strong> and <strong>site rules</strong> run entirely in this browser: nothing is sent anywhere.</p>
+      <p>With <strong>Claude API</strong>, clicking <strong>Group tabs</strong> sends the titles and URLs of the ungrouped tabs in that window, plus the names of its existing groups, to <code>api.anthropic.com</code> with your API key.</p>
+      <p>Page contents are never read, whichever method you use.</p>
     </section>
   </main>
 

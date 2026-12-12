@@ -1,8 +1,13 @@
-# Privacy Policy for AI Tab Grouper
+# Privacy Policy for TabTidy
 
-Last updated: 2026-10-16
+Last updated: 2026-12-12
 
-AI Tab Grouper is a Chrome extension that sorts your open tabs into named tab groups. To decide which tabs belong together, it asks the Claude API, using an API key you provide. This policy explains exactly what that involves.
+TabTidy is a Chrome extension that sorts your open tabs into named tab groups. It can decide which tabs belong together in three ways, chosen in Settings:
+
+- **On-device AI** (Chrome's built-in Gemini Nano) and **site rules** run entirely in your browser. No tab data is sent anywhere.
+- **Claude API** sends tab data to Anthropic's Claude API, using an API key you provide.
+
+The rest of this policy describes what the Claude API method involves.
 
 ## What data the extension handles
 
@@ -30,7 +35,7 @@ Nothing is sent in the background, on a timer, or when you browse. No data is se
 
 ## Third-party services
 
-Requests go to the Claude API, operated by Anthropic, under the account that owns your API key. Anthropic processes that data under its own terms and privacy policy: <https://www.anthropic.com/legal/privacy>. AI Tab Grouper is an independent project and is not affiliated with or endorsed by Anthropic.
+Requests go to the Claude API, operated by Anthropic, under the account that owns your API key. Anthropic processes that data under its own terms and privacy policy: <https://www.anthropic.com/legal/privacy>. TabTidy is an independent project and is not affiliated with or endorsed by Anthropic.
 
 ## Data sharing and sale
 
@@ -48,4 +53,4 @@ If the extension's data practices change, this policy is updated in the same rel
 
 ## Contact
 
-Questions or concerns: open an issue at <https://github.com/ivandrofly/ai-tab-grouper/issues>.
+Questions or concerns: open an issue at <https://github.com/dfhants/tabtidy/issues>.

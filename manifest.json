@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "AI Tab Grouper",
+  "name": "TabTidy",
   "version": "0.2.0",
   "description": "Uses Claude to sort your open tabs into named Chrome tab groups by topic.",
   "permissions": ["tabs", "tabGroups", "storage", "favicon"],
@@ -10,7 +10,7 @@
     "type": "module"
   },
   "action": {
-    "default_title": "AI Tab Grouper",
+    "default_title": "TabTidy",
     "default_popup": "popup/popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
@@ -30,7 +30,7 @@
   "commands": {
     "_execute_action": {
       "suggested_key": { "default": "Alt+Shift+G" },
-      "description": "Open AI Tab Grouper"
+      "description": "Open TabTidy"
     }
   }
 }

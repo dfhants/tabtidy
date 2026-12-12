@@ -16,12 +16,14 @@ export type RunState =
 export type Message =
   | { type: 'group'; windowId: number }
   | { type: 'undo' }
+  | { type: 'nanoStatus' }
   | { type: 'testKey'; apiKey: string; model: string };
 
 export interface Replies {
   group: { message: string; moved: number };
   undo: { ungrouped: number; total: number };
   testKey: { name: string };
+  nanoStatus: { availability: 'unavailable' | 'downloadable' | 'downloading' | 'available' };
 }
 
 /** Sends a message to the service worker and rethrows any error it reports. */

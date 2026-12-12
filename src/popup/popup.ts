@@ -1,4 +1,4 @@
-import { loadSettings, onSettingsChanged } from '../lib/settings';
+import { loadSettings, onSettingsChanged, isReady } from '../lib/settings';
 import { RUN_KEY, UNDO_KEY, send, type RunState, type UndoBatch } from '../lib/messages';
 import { toItems } from '../lib/tabs';
 
@@ -90,7 +90,7 @@ function render() {
   els.group.disabled = running || !state.hasKey || n === 0;
   els.group.toggleAttribute('aria-busy', running);
   els.groupLabel.textContent = running
-    ? `Asking Claude${run?.status === 'running' ? ` about ${run.tabs} tab${run.tabs === 1 ? '' : 's'}` : ''}…`
+    ? `Sorting${run?.status === 'running' ? ` ${run.tabs} tab${run.tabs === 1 ? '' : 's'}` : ''}…`
     : n ? `Group ${n} tab${n === 1 ? '' : 's'}` : 'Group tabs';
 
   els.status.classList.toggle('error', run?.status === 'error');
@@ -241,11 +241,11 @@ document.addEventListener('keydown', (e) => {
 });
 
 onSettingsChanged((s) => {
-  state.hasKey = !!s.apiKey;
+  state.hasKey = isReady(s);
   render();
 });
 
 loadSettings().then((s) => {
-  state.hasKey = !!s.apiKey;
+  state.hasKey = isReady(s);
   return Promise.all([scan(), refreshSession()]);
 });

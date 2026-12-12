@@ -1,15 +1,24 @@
-# AI Tab Grouper
+# TabTidy
 
-A Chrome extension (Manifest V3, TypeScript + Vite) that sends the titles and URLs of your ungrouped tabs to Claude, then sorts them into named, colored Chrome tab groups by topic.
+A Chrome extension (Manifest V3, TypeScript + Vite) that sorts your ungrouped tabs into named, colored Chrome tab groups.
 
-It's a sibling of [tab-dedup](https://github.com/ivandrofly/tab-dedup) and [bookmark-dedup](https://github.com/ivandrofly/bookmark-dedup).
+It can group tabs three ways (pick in Settings):
+
+- **On-device AI**: Chrome's built-in Gemini Nano groups by topic. No API key, nothing leaves the computer. Needs a one-time model download, and the hardware and Chrome policy must allow it.
+- **Site rules**: no AI. Groups tabs by website, instantly. Add hosts to `SITE_NAMES` in `src/lib/rules.ts` for nicer titles.
+- **Claude API**: sends tab titles and URLs to Claude with your own API key. Best topic grouping.
+
+**Auto** (the default) uses on-device AI when it's ready and site rules otherwise.
+
+TabTidy started as a fork of [ivandrofly/ai-tab-grouper](https://github.com/ivandrofly/ai-tab-grouper).
+
 
 ## Install (unpacked)
 
 1. Run `npm ci && npm run build`. This writes the extension to `dist/`.
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
-3. Click **Load unpacked** and select the `dist/` folder. You can also download `ai-tab-grouper-<version>.zip` from [Releases](https://github.com/ivandrofly/ai-tab-grouper/releases), extract it, and select the extracted folder.
-4. Open the extension's **Settings**, paste a [Claude API key](https://console.anthropic.com/settings/keys) and click **Test key**.
+3. Click **Load unpacked** and select the `dist/` folder. You can also download `tabtidy-<version>.zip` from [Releases](https://github.com/dfhants/tabtidy/releases), extract it, and select the extracted folder.
+4. Open the extension's **Settings**. Check the **On-device AI** status and click **Download model** if offered. Only the Claude API method needs an [API key](https://console.anthropic.com/settings/keys).
 
 Open the popup by clicking the icon or with <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd>. You can change the shortcut at `chrome://extensions/shortcuts`.
 
@@ -35,7 +44,7 @@ Open the popup by clicking the icon or with <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd
 
 ## Privacy
 
-When you click **Group tabs**, the extension sends this to the Claude API at `api.anthropic.com`, using your API key:
+With on-device AI or site rules, nothing is sent anywhere. With the **Claude API** method, clicking **Group tabs** sends this to the Claude API at `api.anthropic.com`, using your API key:
 
 - the title and URL of each ungrouped tab in that window (the `#fragment` is always removed, and the `?query` by default);
 - the names and colors of the window's existing groups, plus the titles and URLs of up to 8 tabs in each, so Claude can add new tabs to the group they fit (URLs shortened the same way).
@@ -67,6 +76,8 @@ src/lib/tabs.ts          pure: picks the tabs to send and shortens their URLs
 src/lib/prompt.ts        pure: system prompt and request text
 src/lib/schema.ts        pure: answer schema (zod) and validatePlan()
 src/lib/claude.ts        Claude API call (Anthropic SDK, structured output)
+src/lib/nano.ts          on-device Gemini Nano via Chrome's Prompt API
+src/lib/rules.ts         pure: no-AI grouping by site
 src/lib/apply.ts         chrome.tabs.group / tabGroups.update, ungroup for undo
 src/lib/settings.ts      settings in chrome.storage.local
 src/lib/messages.ts      message and storage types shared by worker and pages
