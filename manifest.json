@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "TabTidy",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Uses Claude to sort your open tabs into named Chrome tab groups by topic.",
   "permissions": ["tabs", "tabGroups", "storage", "favicon"],
   "host_permissions": ["https://api.anthropic.com/*"],
